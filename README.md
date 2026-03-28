@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Litho Solutions Website 🌍⛏️
 
-## Getting Started
+Litho Solutions is a cutting-edge web platform dedicated to modernizing mineral exploration. By leveraging high-accuracy data and dynamic visualization, we provide decision-ready data to prevent blind drilling and maximize targeting precision.
 
-First, run the development server:
+## 🚀 Technologies Used
+
+This project is built using modern web development standards and optimized for a static, highly performant experience.
+
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Library:** [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **3D Graphics:** [Three.js](https://threejs.org/) / React Three Fiber / Drei
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Deployment:** [Netlify](https://www.netlify.com/) (Fully Static Export via `out` directory)
+
+## 📦 Features
+
+- **Interactive 3D Visualizations**: Uses React Three Fiber and Drei to render floating gold nuggets and stunning atmospheric models.
+- **Smooth Animations**: High-fidelity micro-interactions and scroll animations powered by Framer Motion.
+- **Performant Static Export**: Fully optimized static site generated into the `out/` folder for maximum performance and security on Netlify.
+- **Responsive Layout**: Designed to look impressive across all mobile and desktop devices.
+- **Mineral Categorization System**: Easy breakdown of rare, exotic, and industrial minerals.
+
+## 🛠️ Getting Started Locally
+
+First, clone this repository and install dependencies:
+
+```bash
+# Install dependencies
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the live result. The application will auto-reload when you modify any component.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🏗️ Building for Production (Static Export)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This Next.js application is explicitly configured for static site generation (SSG). 
 
-## Learn More
+To build the static application, run:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The output will be generated inside the `out/` directory. These are purely static HTML/CSS/JS files ready to be served by any static hosting provider.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ☁️ Deployment to Netlify
 
-## Deploy on Vercel
+This repository is optimized for **Netlify** deployment directly from GitHub.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Ensure your latest changes are pushed to GitHub.
+2. In Netlify, connect this repository.
+3. The build settings are fully dictated by the `netlify.toml` and are configured for static deploy:
+   - **Build Command:** `npm run build`
+   - **Publish Directory:** `out`
+4. **No Next.js Netlify Plugin needed** since this application strictly employs `output: 'export'` inside `next.config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📜 Project Structure
+
+- `/app` - Next.js App Router setup (`layout.tsx`, `page.tsx`, `globals.css`).
+- `/components` - Modular React components:
+   - `/3d` - Three.js models and animations (e.g. `GoldAnimation.tsx`).
+   - `/sections` - Page sections spanning Minerals, ValueProposition, etc.
+   - `/ui` - Reusable UI elements (Buttons, Cards).
+- `/public` - Static assets, optimized images, webp files, and 3D textures.
+- `/lib` - Utility functions (e.g. `cn` for Tailwind class merging).
